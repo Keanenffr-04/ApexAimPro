@@ -108,7 +108,7 @@ A local branch was created:
 - `docs/project-foundation`
 
 The local documentation branch was created from `develop`.
-Its documentation changes have not yet been committed or pushed.
+The documentation foundation was committed as 406fa09 (docs: add ApexAim Pro project foundation) and pushed to origin/docs/project-foundation. A pull request into develop is open and awaiting review and merge.
 
 Before continuing, run `git status` and `git branch -a` to verify the
 actual state. Do not assume this handover is newer than the repository.
