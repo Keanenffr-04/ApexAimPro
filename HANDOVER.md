@@ -1,4 +1,4 @@
-﻿# ApexAim Pro - Development Handover
+# ApexAim Pro - Development Handover
 
 This file is the handover point for future development sessions and Claude accounts. GitHub is the single source of truth.
 
@@ -13,7 +13,7 @@ This file is the handover point for future development sessions and Claude accou
 - Current stage: Application foundation
 - Current planned version: 0.1.0
 - Release status: Not released
-- Current development branch: `feature/application-foundation`
+- Current working branch: `docs/update-handover-after-foundation-merge`
 
 ApexAim Pro is a standalone desktop aim-training application. It must not interact with live games or anti-cheat systems.
 
@@ -40,7 +40,12 @@ Important limitations:
 - Session History and JSON storage have not been implemented.
 - No meaningful automated tests have been added yet.
 - The latest test run discovered zero tests. This does not mean the application functionality has passed automated tests.
-- The application foundation changes have not been committed or pushed.
+- Application foundation was committed locally as `5ef6d55`.
+- The feature branch `feature/application-foundation` was pushed to GitHub.
+- The pull request into `develop` was successfully squash-merged.
+- The resulting `develop` commit is `e553f88`.
+- The local `develop` branch was synchronised with `origin/develop`.
+- The current documentation update is being prepared on `docs/update-handover-after-foundation-merge`.
 
 ## Current version plan
 
@@ -203,10 +208,16 @@ Documentation foundation:
 - The local `develop` branch was updated from `origin/develop`.
 
 Application foundation:
-- Current working branch: `feature/application-foundation`
-- The solution and WPF shell were created on this branch.
-- Application foundation changes have not been committed or pushed.
-- The user has not approved a commit or push.
+- Original implementation branch: `feature/application-foundation`
+- Local implementation commit: `5ef6d55`
+- Commit message: `feat: establish ApexAim Pro application foundation`
+- The feature branch was pushed to GitHub.
+- The pull request into `develop` was successfully squash-merged.
+- Resulting `develop` commit: `e553f88`
+- Local `develop` was updated using `git pull --ff-only origin develop`.
+- The latest verified `develop` working tree was clean.
+- Current documentation branch: `docs/update-handover-after-foundation-merge`
+- The current handover update is not yet committed or pushed.
 
 Before continuing, run these commands to verify the actual repository state:
 
@@ -237,15 +248,12 @@ Do not assume this handover is newer than the repository. If the actual Git stat
 
 ## Immediate next steps
 
-1. Finish and verify the README, CHANGELOG and HANDOVER documentation updates.
-2. Review the complete working tree and check for accidental or temporary files.
-3. Verify the current branch and Git status.
-4. Ask the user before committing or pushing any application foundation changes.
-5. Once the foundation is safely recorded, present the detailed v0.1.0 implementation plan.
-6. Wait for explicit user approval of that plan.
-7. Implement and test only the two approved features.
-
-Do not start implementing the Static Target Trainer or Session History until the user explicitly approves the detailed implementation plan.
+1. Complete and verify the current HANDOVER.md update.
+2. Review the documentation diff and confirm that only the intended file changed.
+3. Ask the user before committing or pushing the documentation update.
+4. Once the documentation update is merged into `develop`, prepare the detailed v0.1.0 implementation plan.
+5. Wait for explicit user approval of that plan before implementation.
+6. Implement and test only the two approved features: Static Target Trainer and Session History.
 
 ## Safety boundary
 
