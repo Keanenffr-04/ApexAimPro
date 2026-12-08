@@ -45,7 +45,7 @@ Important limitations:
 - The pull request into `develop` was successfully squash-merged.
 - The resulting `develop` commit is `e553f88`.
 - The local `develop` branch was synchronised with `origin/develop`.
-- PR #5, containing the v0.1.0 handover update, was successfully squash-merged into `develop` on 2026-12-08. The resulting commit is `47d1993`.
+- PR #5, containing the v0.1.0 handover update, was successfully squash-merged into `develop` on 2026-12-08. The resulting commit was `47d1993`.
 
 ## Current version plan
 
@@ -215,9 +215,9 @@ Application foundation:
 - The pull request into `develop` was successfully squash-merged.
 - Resulting `develop` commit: `e553f88`
 - Local `develop` was updated using `git pull --ff-only origin develop`.
-- The latest verified `develop` commit after PR #5 is `47d1993` (`docs: update v0.1.0 development handover`).
-- The local `develop` branch was synchronised with `origin/develop` and its working tree was clean.
-- The current documentation correction is being prepared on `docs/update-handover-after-pr5`.
+- PR #6, correcting the v0.1.0 development handover, was successfully squash-merged into `develop` on 2026-12-08. The resulting commit is `95f5ea5`.
+- The latest verified `develop` commit after PR #6 is `95f5ea5` (`docs: correct v0.1.0 development handover`).
+- The local `develop` branch was synchronised with `origin/develop`; its working tree was clean before this documentation-only update began.
 
 Before continuing, run these commands to verify the actual repository state:
 
@@ -262,14 +262,14 @@ The following checks were completed on 2026-12-08 before implementation:
 
 ## Immediate next steps
 
-1. Complete the documentation-only correction to reflect the PR #5 merge and current repository state.
-2. Review the resulting `HANDOVER.md` diff and verify that only this file changed.
-3. Obtain explicit approval before committing the documentation correction.
-4. Obtain explicit approval before pushing the documentation branch.
-5. After the documentation correction is merged into `develop`, prepare to implement the approved v0.1.0 scope.
-6. Begin feature implementation only after separate explicit user approval.
-7. Keep v0.1.0 limited to Static Target Trainer and Session History.
-8. Verify meaningful automated tests and the application build before proposing an implementation commit.
+1. Complete review of this documentation-only handover correction and confirm that only `HANDOVER.md` changed.
+2. Obtain explicit approval before committing the documentation correction.
+3. Obtain explicit approval before pushing the documentation branch.
+4. Open and review the pull request into `develop`, checking its target branch and changed files.
+5. Obtain explicit approval before merging the documentation pull request.
+6. After the correction is merged, synchronise local `develop` with `origin/develop` and verify a clean working tree.
+7. Prepare the approved v0.1.0 implementation only after separate, explicit user approval to begin implementation.
+8. Keep v0.1.0 limited to Static Target Trainer and Session History, add meaningful automated tests, and verify the build before proposing any implementation commit.
 
 ## Safety boundary
 
