@@ -13,7 +13,7 @@ This file is the handover point for future development sessions and Claude accou
 - Current stage: Application foundation
 - Current planned version: 0.1.0
 - Release status: Not released
-- Current working branch: `docs/update-handover-after-foundation-merge`
+- Current working branch: `docs/prepare-v0.1.0-handover`
 
 ApexAim Pro is a standalone desktop aim-training application. It must not interact with live games or anti-cheat systems.
 
@@ -45,7 +45,7 @@ Important limitations:
 - The pull request into `develop` was successfully squash-merged.
 - The resulting `develop` commit is `e553f88`.
 - The local `develop` branch was synchronised with `origin/develop`.
-- The current documentation update is being prepared on `docs/update-handover-after-foundation-merge`.
+- The latest documentation correction is being prepared on `docs/prepare-v0.1.0-handover`.
 
 ## Current version plan
 
@@ -56,7 +56,7 @@ Version 0.1.0 is planned to contain exactly two features:
 
 The application shell is foundation work, not a third feature.
 
-The scope has been discussed, but the detailed implementation plan still requires explicit user approval before implementation begins.
+The user explicitly approved the v0.1.0 implementation plan and its specifications on 2026-12-08. Pre-implementation verification was subsequently authorised and completed. Implementation has NOT started. A separate explicit approval is still required before implementation begins.
 
 ### Static Target Trainer - proposed behaviour
 
@@ -215,9 +215,11 @@ Application foundation:
 - The pull request into `develop` was successfully squash-merged.
 - Resulting `develop` commit: `e553f88`
 - Local `develop` was updated using `git pull --ff-only origin develop`.
-- The latest verified `develop` working tree was clean.
-- Current documentation branch: `docs/update-handover-after-foundation-merge`
-- The current handover update is not yet committed or pushed.
+- The latest verified `develop` commit is `2f70e10` (`docs: update handover after application foundation merge`).
+- The local `develop` branch was synchronised with `origin/develop` and its working tree was clean.
+- The current documentation correction branch was created from the verified `develop` state.
+- Current documentation branch: `docs/prepare-v0.1.0-handover`
+- This handover correction is not yet committed or pushed.
 
 Before continuing, run these commands to verify the actual repository state:
 
@@ -246,15 +248,29 @@ Do not assume this handover is newer than the repository. If the actual Git stat
 13. Preserve existing project decisions unless the user explicitly approves a change.
 14. Keep changes small and avoid unrequested features or dependencies.
 
+## Pre-implementation verification
+
+The following checks were completed on 2026-12-08 before implementation:
+
+- Confirmed the working branch was `develop` and the working tree was clean.
+- Confirmed the latest commit was `2f70e10`.
+- Confirmed the solution contains the WPF App, Core and xUnit Tests projects.
+- Confirmed `.NET SDK 10.0.404` is installed.
+- Ran `dotnet build .\ApexAimPro.slnx`; all three projects built successfully with zero errors.
+- Ran `dotnet test .\ApexAimPro.slnx --no-build`; zero tests were discovered because no meaningful test files currently exist. This is a coverage limitation, not a successful functional test run.
+- Reviewed AGENTS.md, README.md, CHANGELOG.md and BACKLOG.md.
+- Confirmed the approved v0.1.0 scope remains exactly two features.
+- No feature implementation was started during verification.
+
 ## Immediate next steps
 
-1. Complete and verify the current HANDOVER.md update.
-2. Review the documentation diff and confirm that only the intended file changed.
-3. Ask the user before committing or pushing the documentation update.
-4. Once the documentation update is merged into `develop`, prepare the detailed v0.1.0 implementation plan.
-5. Wait for explicit user approval of that plan before implementation.
-6. Implement and test only the two approved features: Static Target Trainer and Session History.
-
+1. Review the HANDOVER.md correction and verify that only this file changed.
+2. Present the documentation diff to the user.
+3. Obtain separate explicit approval before committing.
+4. Obtain explicit approval before pushing the documentation branch.
+5. After the documentation update is reviewed and merged into `develop`, begin implementation only with the user's already-approved v0.1.0 scope.
+6. Keep the two approved features limited to Static Target Trainer and Session History.
+7. Verify meaningful automated tests and the application build before proposing any implementation commit.
 ## Safety boundary
 
 ApexAim Pro is a legitimate standalone training application.
