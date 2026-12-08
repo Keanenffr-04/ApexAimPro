@@ -1,19 +1,46 @@
 ﻿# ApexAim Pro - Development Handover
 
-This file is the handover point for future development sessions and Claude
-accounts. GitHub is the single source of truth.
+This file is the handover point for future development sessions and Claude accounts. GitHub is the single source of truth.
 
 ## Project identity
 
 - Project: ApexAim Pro
 - Repository: https://github.com/Keanenffr-04/ApexAimPro
-- Platform: Windows desktop
+- Platform: Windows 11 desktop
 - Language: C#
 - Framework: .NET 10
-- UI direction: WPF
-- Current stage: Project setup and documentation
+- UI: Windows Presentation Foundation (WPF)
+- Current stage: Application foundation
 - Current planned version: 0.1.0
 - Release status: Not released
+- Current development branch: `feature/application-foundation`
+
+ApexAim Pro is a standalone desktop aim-training application. It must not interact with live games or anti-cheat systems.
+
+## Current project status
+
+The initial WPF application shell has been created.
+
+Completed and verified:
+- Created the .NET 10 solution.
+- Created the WPF application project.
+- Created the Core class library.
+- Created the xUnit test project.
+- Added project references from App to Core and Tests to Core.
+- Created the initial dark charcoal interface with orange accents.
+- Added ApexAim Pro branding.
+- Added sidebar navigation.
+- Added placeholder destinations for Dashboard, Training, Session History and Settings.
+- Confirmed that the application launches.
+- Confirmed that the solution builds successfully with zero build errors.
+
+Important limitations:
+- Sidebar destinations are currently visual placeholders; navigation functionality has not been implemented.
+- The Static Target Trainer has not been implemented.
+- Session History and JSON storage have not been implemented.
+- No meaningful automated tests have been added yet.
+- The latest test run discovered zero tests. This does not mean the application functionality has passed automated tests.
+- The application foundation changes have not been committed or pushed.
 
 ## Current version plan
 
@@ -22,8 +49,9 @@ Version 0.1.0 is planned to contain exactly two features:
 1. Static Target Trainer.
 2. Session History.
 
-The scope has been discussed, but implementation must not begin until the
-user explicitly approves the implementation plan.
+The application shell is foundation work, not a third feature.
+
+The scope has been discussed, but the detailed implementation plan still requires explicit user approval before implementation begins.
 
 ### Static Target Trainer - proposed behaviour
 
@@ -32,6 +60,7 @@ user explicitly approves the implementation plan.
 - Target diameter: 60 pixels.
 - Session duration: 30 seconds.
 - Target must remain fully inside the training area.
+- Target centre must remain within the valid bounds.
 - A hit removes the target and immediately creates the next target.
 - A miss inside the training area counts as a miss; the target remains.
 - Clicks outside the training area do nothing.
@@ -44,6 +73,8 @@ user explicitly approves the implementation plan.
 - Average time-to-hit is null/not applicable when there are no hits.
 - Time-to-hit is measured from target placement to the successful click.
 - Display rounded values, but retain unrounded values internally.
+- Results should include hits, misses, accuracy and average time-to-hit.
+- Results should offer Play Again, View History and Main Menu actions.
 
 Known timing limitation:
 - Timing begins at target placement, not measured display latency.
@@ -60,10 +91,11 @@ Known timing limitation:
 - Store a schema version.
 - Derive accuracy from hits and misses.
 - Write safely using a temporary file before replacing the stored file.
-- If the history file is corrupt, preserve it with a timestamped `.corrupt`
-  filename and notify the user.
+- If the history file is corrupt, preserve it with a timestamped `.corrupt` filename and notify the user.
 - If saving fails, show the session results and warn the user without crashing.
 - Display saved sessions newest first.
+- Display local date/time, hits, misses, accuracy and average time-to-hit.
+- Provide an empty state when no history exists.
 - No history deletion feature in 0.1.0.
 
 Known storage limitation:
@@ -71,18 +103,53 @@ Known storage limitation:
 - If documented in code, use:
   `shortcut: whole-file JSON, upgrade if history grows past a few thousand sessions`
 
-## Proposed architecture
+## Current solution structure
 
+The solution has been created:
+
+```text
+ApexAimPro/
+├── src/
+│   ├── ApexAimPro.App/
+│   │   └── WPF desktop application
+│   └── ApexAimPro.Core/
+│       └── Core application logic
+├── tests/
+│   └── ApexAimPro.Tests/
+│       └── xUnit tests
+├── ApexAimPro.slnx
+├── AGENTS.md
+├── BACKLOG.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── HANDOVER.md
+└── README.md
+```
+
+Architecture decisions:
 - `ApexAimPro.App`: WPF desktop application.
 - `ApexAimPro.Core`: plain C# project containing training and storage logic.
 - `ApexAimPro.Tests`: automated tests for Core.
 - Keep Core independent of WPF.
 - Prefer built-in .NET functionality.
-- Use xUnit for automated tests if confirmed during implementation planning.
+- Use xUnit for automated tests.
 - Avoid unnecessary frameworks and dependencies.
+- WPF is the chosen starting point for the initial 2D trainer. Do not introduce a game engine unless measured performance demonstrates a need.
 
-The final solution structure has not yet been created. Verify the repository
-before creating it.
+## Application shell
+
+The main window is implemented in:
+
+`src\ApexAimPro.App\MainWindow.xaml`
+
+The shell currently includes:
+- Dark charcoal styling.
+- Orange accent colours.
+- ApexAim Pro branding.
+- Sidebar with Dashboard, Training, Session History and Settings.
+- Static dashboard content and placeholder cards.
+
+The shell is visual foundation work only. Do not mistake placeholder screens for completed features.
 
 ## Development environment verified
 
@@ -92,31 +159,68 @@ On the user's Windows 11 PC:
 - .NET SDK: 10.0.404
 - WPF project templates: available
 - Windows PowerShell: 5.1
+- Local repository:
+  `C:\Users\keane\Downloads\ApexAimPro`
 
-The local repository was cloned to:
-`C:\Users\keane\Downloads\ApexAimPro`
+The solution was built using:
+
+```powershell
+dotnet build .\ApexAimPro.slnx
+```
+
+The application was launched using:
+
+```powershell
+dotnet run --project .\src\ApexAimPro.App\ApexAimPro.App.csproj
+```
+
+Tests can be run using:
+
+```powershell
+dotnet test .\ApexAimPro.slnx
+```
+
+At the current foundation stage, the test project contains no meaningful tests. Add tests alongside the actual functionality.
 
 ## Git status and branches
 
-The following remote branches were verified on 2026-12-08:
+Repository:
+`https://github.com/Keanenffr-04/ApexAimPro.git`
 
-- `main`
-- `develop`
-- `docs/add-ponytail-guidelines`
+Branch strategy:
+- `main`: stable approved releases.
+- `develop`: active development and integration.
+- `feature/<name>`: feature work.
+- `fix/<name>`: bug fixes.
+- `docs/<name>`: documentation work.
 
-A local branch was created:
-- `docs/project-foundation`
+Documentation foundation:
+- `docs/project-foundation` was used for the initial documentation work.
+- Commit `406fa09`: `docs: add ApexAim Pro project foundation`
+- Commit `c93c91d`: `docs: update project handover status`
+- Pull request into `develop` was merged.
+- Merge commit on `develop`: `a5bf563`
+- The local `develop` branch was updated from `origin/develop`.
 
-The local documentation branch was created from `develop`.
-The documentation foundation was committed as 406fa09 (docs: add ApexAim Pro project foundation) and pushed to origin/docs/project-foundation. A pull request into develop is open and awaiting review and merge.
+Application foundation:
+- Current working branch: `feature/application-foundation`
+- The solution and WPF shell were created on this branch.
+- Application foundation changes have not been committed or pushed.
+- The user has not approved a commit or push.
 
-Before continuing, run `git status` and `git branch -a` to verify the
-actual state. Do not assume this handover is newer than the repository.
+Before continuing, run these commands to verify the actual repository state:
+
+```powershell
+git status
+git branch -a
+git log -5 --oneline --decorate
+```
+
+Do not assume this handover is newer than the repository. If the actual Git state differs, investigate before proceeding.
 
 ## Important working rules
 
-1. Read `AGENTS.md`, `README.md`, `CHANGELOG.md`, `BACKLOG.md` and this file
-   before continuing development.
+1. Read `AGENTS.md`, `README.md`, `CHANGELOG.md`, `BACKLOG.md` and this file before continuing development.
 2. GitHub is the single source of truth.
 3. Maximum two small features per software version.
 4. Propose scope and wait for explicit user approval before implementation.
@@ -128,19 +232,23 @@ actual state. Do not assume this handover is newer than the repository.
 10. Never have two Claude accounts edit the same branch simultaneously.
 11. Update this handover when meaningful project state changes.
 12. Do not claim that work has been completed unless it has been verified.
+13. Preserve existing project decisions unless the user explicitly approves a change.
+14. Keep changes small and avoid unrequested features or dependencies.
 
 ## Immediate next steps
 
-1. Finish and review the documentation foundation.
-2. Verify all five new documentation files.
-3. Ask for approval before committing or pushing documentation.
-4. After documentation is safely merged into `develop`, prepare the
-   application solution and project structure.
-5. Present the detailed 0.1.0 implementation plan and wait for approval.
-6. Implement and test only the approved features.
+1. Finish and verify the README, CHANGELOG and HANDOVER documentation updates.
+2. Review the complete working tree and check for accidental or temporary files.
+3. Verify the current branch and Git status.
+4. Ask the user before committing or pushing any application foundation changes.
+5. Once the foundation is safely recorded, present the detailed v0.1.0 implementation plan.
+6. Wait for explicit user approval of that plan.
+7. Implement and test only the two approved features.
+
+Do not start implementing the Static Target Trainer or Session History until the user explicitly approves the detailed implementation plan.
 
 ## Safety boundary
 
-ApexAim Pro is a legitimate standalone training application. It must never
-read from, modify, inject into, automate or otherwise interact with a live
-game or anti-cheat system.
+ApexAim Pro is a legitimate standalone training application.
+
+It must never read from, modify, inject into, automate or otherwise interact with a live game or anti-cheat system. All training activities must take place independently inside ApexAim Pro.
