@@ -1,0 +1,47 @@
+﻿# Build output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# Test output
+TestResults/
+*.trx
+coverage/
+coverage.*
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Publish output
+publish/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE settings
+.idea/
+
+# Local machine-specific configuration
+local.settings.json
