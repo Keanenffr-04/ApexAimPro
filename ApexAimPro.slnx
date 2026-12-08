@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApexAimPro.App/ApexAimPro.App.csproj" />
+    <Project Path="src/ApexAimPro.Core/ApexAimPro.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApexAimPro.Tests/ApexAimPro.Tests.csproj" />
+  </Folder>
+</Solution>
